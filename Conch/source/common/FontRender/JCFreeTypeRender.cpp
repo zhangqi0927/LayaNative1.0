@@ -10,6 +10,7 @@
 #include "hb.h"
 #include "hb-ft.h"
 #include "hb-ot.h"
+#include FT_TRUETYPE_TABLES_H
 #include "../util/Log.h"
 #include "../fileSystem/JCFileSystem.h"
 #include "../util/JCLayaUrl.h"
@@ -24,6 +25,53 @@
 
 namespace laya
 {
+    namespace
+    {
+        bool IsBitmapOnlyFace(FT_Face pFTFace)
+        {
+            return pFTFace && !FT_IS_SCALABLE(pFTFace) && pFTFace->num_fixed_sizes > 0;
+        }
+        void GetShapeFaceMetrics(FT_Face pFTFace, int& nUpem, int& nAscender, int& nDescender, int& nUnderlinePos, int& nUnderlineThick)
+        {
+            nUpem = 0;
+            nAscender = 0;
+            nDescender = 0;
+            nUnderlinePos = 0;
+            nUnderlineThick = 0;
+            if (!pFTFace) return;
+            nUpem = (int)pFTFace->units_per_EM;
+            nAscender = (int)pFTFace->ascender;
+            nDescender = (int)pFTFace->descender;
+            nUnderlinePos = (int)pFTFace->underline_position;
+            nUnderlineThick = (int)pFTFace->underline_thickness;
+            if (nUpem > 0) return;
+            TT_Header* pHead = (TT_Header*)FT_Get_Sfnt_Table(pFTFace, FT_SFNT_HEAD);
+            if (pHead && pHead->Units_Per_EM > 0)
+            {
+                nUpem = (int)pHead->Units_Per_EM;
+            }
+            if (nUpem <= 0) return;
+            TT_HoriHeader* pHhea = (TT_HoriHeader*)FT_Get_Sfnt_Table(pFTFace, FT_SFNT_HHEA);
+            if (pHhea)
+            {
+                nAscender = (int)pHhea->Ascender;
+                nDescender = (int)pHhea->Descender;
+            }
+            if (nAscender <= 0)
+            {
+                TT_OS2* pOs2 = (TT_OS2*)FT_Get_Sfnt_Table(pFTFace, FT_SFNT_OS2);
+                if (pOs2 && pOs2->sTypoAscender > 0)
+                {
+                    nAscender = (int)pOs2->sTypoAscender;
+                    nDescender = (int)pOs2->sTypoDescender;
+                }
+            }
+            if (nAscender <= 0) nAscender = nUpem * 8 / 10;
+            if (nDescender > 0) nDescender = -nDescender;
+            nUnderlinePos = 0;
+            nUnderlineThick = 0;
+        }
+    }
 #if defined(__ANDROID__) || defined(ANDROID)
     namespace
     {
@@ -150,6 +198,97 @@ namespace laya
                 if (vDefaultFT.size() > nOldSize) return;
             }
         }
+        bool AndroidFontHasEmoji(FT_Face pFTFace)
+        {
+            if (!pFTFace) return false;
+            return FT_Get_Char_Index(pFTFace, 0x1F600) != 0 || FT_Get_Char_Index(pFTFace, 0x1F642) != 0;
+        }
+        void AppendAndroidEmojiFallbackFonts(FT_Library pLibrary, std::vector<JCFreeTypeFontRender::FTFaceRecord*>& vDefaultFT, int& nNextFaceId)
+        {
+            if (!pLibrary) return;
+            for (size_t i = 0; i < vDefaultFT.size(); i++)
+            {
+                if (vDefaultFT[i] && vDefaultFT[i]->face && FT_HAS_COLOR(vDefaultFT[i]->face) && AndroidFontHasEmoji(vDefaultFT[i]->face)) return;
+            }
+            static const char* kEmojiFontPaths[] = {
+                "/system/fonts/NotoColorEmoji.ttf",
+                "/system/fonts/NotoColorEmoji-Regular.ttf",
+                "/product/fonts/NotoColorEmoji.ttf",
+                "/product/fonts/NotoColorEmoji-Regular.ttf",
+                "/system/fonts/NotoEmoji-Regular.ttf",
+                "/system/fonts/NotoSansSymbols2-Regular.ttf",
+            };
+            std::vector<std::string> vPaths;
+            for (size_t i = 0; i < sizeof(kEmojiFontPaths) / sizeof(kEmojiFontPaths[0]); i++)
+            {
+                vPaths.push_back(kEmojiFontPaths[i]);
+            }
+            static const char* kFontDirs[] = { "/system/fonts", "/product/fonts" };
+            std::vector<std::string> vScanned;
+            for (size_t i = 0; i < sizeof(kFontDirs) / sizeof(kFontDirs[0]); i++)
+            {
+                DIR* pDir = opendir(kFontDirs[i]);
+                if (!pDir) continue;
+                struct dirent* pEntry = NULL;
+                while ((pEntry = readdir(pDir)) != NULL)
+                {
+                    std::string sName(pEntry->d_name);
+                    std::string sLower = AndroidFontToLower(sName);
+                    if (sLower.find("emoji") == std::string::npos) continue;
+                    size_t nLen = sLower.size();
+                    if (nLen < 5) continue;
+                    std::string sExt = sLower.substr(nLen - 4);
+                    if (sExt != ".ttf" && sExt != ".otf" && sExt != ".ttc") continue;
+                    vScanned.push_back(std::string(kFontDirs[i]) + "/" + sName);
+                }
+                closedir(pDir);
+            }
+            std::sort(vScanned.begin(), vScanned.end());
+            vPaths.insert(vPaths.end(), vScanned.begin(), vScanned.end());
+            FT_Face pFallbackFace = NULL;
+            std::vector<std::string> vTested;
+            for (size_t i = 0; i < vPaths.size(); i++)
+            {
+                const std::string& sPath = vPaths[i];
+                if (!AndroidFontFileExists(sPath)) continue;
+                if (std::find(vTested.begin(), vTested.end(), sPath) != vTested.end()) continue;
+                vTested.push_back(sPath);
+                FT_Face pFTFace = NULL;
+                if (FT_New_Face(pLibrary, sPath.c_str(), 0, &pFTFace) != 0 || pFTFace == NULL)
+                {
+                    if (pFTFace) FT_Done_Face(pFTFace);
+                    continue;
+                }
+                FT_Select_Charmap(pFTFace, FT_ENCODING_UNICODE);
+                if (!AndroidFontHasEmoji(pFTFace))
+                {
+                    FT_Done_Face(pFTFace);
+                    continue;
+                }
+                if (IsBitmapOnlyFace(pFTFace) && FT_HAS_COLOR(pFTFace))
+                {
+                    if (pFallbackFace)
+                    {
+                        FT_Done_Face(pFallbackFace);
+                        pFallbackFace = NULL;
+                    }
+                    vDefaultFT.push_back(new JCFreeTypeFontRender::FTFaceRecord(pFTFace, nullptr, nNextFaceId++));
+                    return;
+                }
+                if (!pFallbackFace)
+                {
+                    pFallbackFace = pFTFace;
+                }
+                else
+                {
+                    FT_Done_Face(pFTFace);
+                }
+            }
+            if (pFallbackFace)
+            {
+                vDefaultFT.push_back(new JCFreeTypeFontRender::FTFaceRecord(pFallbackFace, nullptr, nNextFaceId++));
+            }
+        }
     }
 #endif
     unsigned short JCFreeTypeFontRender::m_pWordBmpBorder[4 * (MAX_FONT_SIZE + TEXT_SIZE_ALLOWANCE) * (MAX_FONT_SIZE + TEXT_SIZE_ALLOWANCE)];
@@ -240,6 +379,7 @@ namespace laya
         }
 #if defined(__ANDROID__) || defined(ANDROID)
         AppendAndroidArabicFallbackFonts(m_pFTlibrary, m_vDefaultFT, m_nNextFaceId);
+        AppendAndroidEmojiFallbackFonts(m_pFTlibrary, m_vDefaultFT, m_nNextFaceId);
 #endif
         return true;
     }
@@ -261,6 +401,7 @@ namespace laya
         }
 #if defined(__ANDROID__) || defined(ANDROID)
         AppendAndroidArabicFallbackFonts(m_pFTlibrary, m_vDefaultFT, m_nNextFaceId);
+        AppendAndroidEmojiFallbackFonts(m_pFTlibrary, m_vDefaultFT, m_nNextFaceId);
 #endif
         return true;
     }
@@ -332,7 +473,7 @@ namespace laya
         if (m_nFontSizeW == nW && m_nFontSizeH == nH)
         {
             //避免两种字体，第一种设置了size  切换到第二种字体的时候，没有设置就返回了。
-            if (m_pCurrentFT)
+            if (m_pCurrentFT && !IsBitmapOnlyFace(m_pCurrentFT))
             {
                 FT_Set_Char_Size(m_pCurrentFT, m_nFontSizeW, m_nFontSizeH, m_nDevDPIX, m_nDevDPIY);
             }
@@ -340,13 +481,16 @@ namespace laya
         }
         m_nFontSizeW = nW;
         m_nFontSizeH = nH;
-        if (m_pCurrentFT)
+        if (m_pCurrentFT && !IsBitmapOnlyFace(m_pCurrentFT))
         {
             FT_Set_Char_Size(m_pCurrentFT, m_nFontSizeW, m_nFontSizeH, m_nDevDPIX, m_nDevDPIY);
         }
         for (int i = 0, n = m_vDefaultFT.size(); i < n; i++)
         {
-            FT_Set_Char_Size(m_vDefaultFT[i]->face, m_nFontSizeW, m_nFontSizeH, m_nDevDPIX, m_nDevDPIY);
+            if (m_vDefaultFT[i] && m_vDefaultFT[i]->face && !IsBitmapOnlyFace(m_vDefaultFT[i]->face))
+            {
+                FT_Set_Char_Size(m_vDefaultFT[i]->face, m_nFontSizeW, m_nFontSizeH, m_nDevDPIX, m_nDevDPIY);
+            }
         }
     }
 	void JCFreeTypeFontRender::getMetric( int nUnicode, int& nWidth, int& nHeight )
@@ -374,6 +518,13 @@ namespace laya
         {
 			LOGW("JCFreeTypeFontRender::getMetric Cannot find the specified character in all fonts:%x", nUnicode);
             nWidth = nHeight = 0;
+			return;
+		}
+		if (IsBitmapOnlyFace(pFTFace) || pFTFace->size == NULL)
+		{
+			int nSize = m_nFontSizeW > 0 ? (m_nFontSizeW >> 6) : 0;
+			nWidth = nSize;
+			nHeight = nSize;
 			return;
 		}
 		FT_Error kFTError = FT_Load_Glyph(pFTFace, nFoundIndex, FT_LOAD_RENDER|FT_LOAD_DEFAULT|FT_LOAD_NO_BITMAP);
@@ -414,7 +565,14 @@ namespace laya
 			nWidth=nHeight=nDataW=nDataH=nDataLeft=nDataTop=0;
 			return;
 		}
-
+        if (IsBitmapOnlyFace(pFTFace) || pFTFace->size == NULL)
+        {
+            pBitmap = NULL;
+            nWidth = nHeight = nDataW = nDataH = nDataLeft = nDataTop = 0;
+            nUnderlineTop = 0;
+            nUnderlineHeight = 0;
+            return;
+        }
         FT_Error kFTError = FT_Load_Glyph(pFTFace, nFoundIndex, FT_LOAD_RENDER | FT_LOAD_DEFAULT | FT_LOAD_NO_BITMAP);
         if (kFTError == 36)
         {
@@ -783,14 +941,17 @@ namespace laya
         {
             FT_Face pFTFace = (FT_Face)pUserData;
             if (!pFTFace) return NULL;
+            int nUpem = 0, nAscender = 0, nDescender = 0, nUnderlinePos = 0, nUnderlineThick = 0;
+            GetShapeFaceMetrics(pFTFace, nUpem, nAscender, nDescender, nUnderlinePos, nUnderlineThick);
             hb_face_t* pHbFace = hb_ft_face_create_referenced(pFTFace);
             if (!pHbFace) return NULL;
-            unsigned int nUpem = hb_face_get_upem(pHbFace);
+            if (nUpem > 0) hb_face_set_upem(pHbFace, (unsigned int)nUpem);
+            unsigned int nHbUpem = hb_face_get_upem(pHbFace);
             hb_font_t* pHbFont = hb_font_create(pHbFace);
             hb_face_destroy(pHbFace);
             if (!pHbFont) return NULL;
             hb_ot_font_set_funcs(pHbFont);
-            if (nUpem > 0) hb_font_set_scale(pHbFont, (int)nUpem, (int)nUpem);
+            if (nHbUpem > 0) hb_font_set_scale(pHbFont, (int)nHbUpem, (int)nHbUpem);
             return pHbFont;
         }
         void ShapeDestroyHbFont(void* pHbFont)
@@ -802,6 +963,229 @@ namespace laya
             if (!pFontInfo) return 0;
             int nBorderSize = pFontInfo->m_nBorderSize > TEXT_SIZE_ALLOWANCE / 2 ? TEXT_SIZE_ALLOWANCE / 2 : pFontInfo->m_nBorderSize;
             return nBorderSize > 0 ? nBorderSize : 0;
+        }
+        bool LoadBitmapOnlyGlyphBitmap(FT_Face pFTFace, unsigned int nGlyphIndex, BitmapData* bitmapData, int nColor, int nBorderColor, int nBorderSize, int nSizeW, int nSizeH, unsigned short* pBorderBmp, JCFreeTypeFontRender::JCGlyphBitmapInfo* pOutInfo)
+        {
+            if (!pFTFace || !bitmapData || !bitmapData->m_pImageData || pFTFace->num_fixed_sizes <= 0 || !pFTFace->available_sizes) return false;
+            int nStrikeIdx = 0;
+            int nBestDiff = 0x7fffffff;
+            for (int i = 0; i < pFTFace->num_fixed_sizes; i++)
+            {
+                const FT_Bitmap_Size& kSize = pFTFace->available_sizes[i];
+                int nPpem = kSize.y_ppem > 0 ? (int)(kSize.y_ppem >> 6) : (int)kSize.height;
+                if (nPpem <= 0) nPpem = 1;
+                int nDiff = nPpem > nSizeH ? nPpem - nSizeH : nSizeH - nPpem;
+                if (nDiff < nBestDiff)
+                {
+                    nBestDiff = nDiff;
+                    nStrikeIdx = i;
+                }
+            }
+            if (FT_Select_Size(pFTFace, nStrikeIdx) != 0) return false;
+            FT_Error kFTError = FT_Load_Glyph(pFTFace, (FT_UInt)nGlyphIndex, FT_LOAD_RENDER | FT_LOAD_DEFAULT | FT_LOAD_COLOR);
+            if (kFTError != 0)
+            {
+                kFTError = FT_Load_Glyph(pFTFace, (FT_UInt)nGlyphIndex, FT_LOAD_RENDER | FT_LOAD_DEFAULT);
+            }
+            if (kFTError != 0) return false;
+            FT_GlyphSlot pGlyph = pFTFace->glyph;
+            if (!pGlyph) return false;
+            if (pGlyph->format != FT_GLYPH_FORMAT_BITMAP)
+            {
+                if (FT_Render_Glyph(pGlyph, FT_RENDER_MODE_NORMAL) != 0) return false;
+            }
+            FT_Bitmap& kBitmap = pGlyph->bitmap;
+            int nSrcW = (int)kBitmap.width;
+            int nSrcH = (int)kBitmap.rows;
+            if (nSrcW <= 0 || nSrcH <= 0)
+            {
+                bitmapData->m_nWidth = 0;
+                bitmapData->m_nHeight = 0;
+                return true;
+            }
+            if (kBitmap.pixel_mode != FT_PIXEL_MODE_BGRA && kBitmap.pixel_mode != FT_PIXEL_MODE_GRAY)
+            {
+                LOGW("JCFreeTypeFontRender::LoadBitmapOnlyGlyphBitmap unsupported pixel mode:%d", (int)kBitmap.pixel_mode);
+                return false;
+            }
+            const FT_Bitmap_Size& kStrike = pFTFace->available_sizes[nStrikeIdx];
+            float fStrikeW = kStrike.x_ppem > 0 ? (float)kStrike.x_ppem / 64.0f : (kStrike.width > 0 ? (float)kStrike.width : (float)nSizeW);
+            float fStrikeH = kStrike.y_ppem > 0 ? (float)kStrike.y_ppem / 64.0f : (kStrike.height > 0 ? (float)kStrike.height : (float)nSizeH);
+            if (fStrikeW <= 0.0f) fStrikeW = (float)nSizeW;
+            if (fStrikeH <= 0.0f) fStrikeH = (float)nSizeH;
+            float fScaleX = (float)nSizeW / fStrikeW;
+            float fScaleY = (float)nSizeH / fStrikeH;
+            int nDstW = (int)floorf((float)nSrcW * fScaleX + 0.5f);
+            int nDstH = (int)floorf((float)nSrcH * fScaleY + 0.5f);
+            if (nDstW < 1) nDstW = 1;
+            if (nDstH < 1) nDstH = 1;
+            int nTB = nColor & 0xff;
+            int nTG = (nColor >> 8) & 0xff;
+            int nTR = (nColor >> 16) & 0xff;
+            std::vector<unsigned int> vSrc((size_t)nSrcW * nSrcH);
+            for (int y = 0; y < nSrcH; y++)
+            {
+                const unsigned char* pRow = (const unsigned char*)kBitmap.buffer + (int)y * kBitmap.pitch;
+                for (int x = 0; x < nSrcW; x++)
+                {
+                    unsigned int nPixel = 0;
+                    if (kBitmap.pixel_mode == FT_PIXEL_MODE_BGRA)
+                    {
+                        const unsigned char* p = pRow + x * 4;
+                        nPixel = ((unsigned int)p[3] << 24) | ((unsigned int)p[0] << 16) | ((unsigned int)p[1] << 8) | (unsigned int)p[2];
+                    }
+                    else
+                    {
+                        unsigned int a = pRow[x];
+                        if (a > 0)
+                        {
+                            unsigned int r = (unsigned int)((nTR * a + 127) / 255);
+                            unsigned int g = (unsigned int)((nTG * a + 127) / 255);
+                            unsigned int b = (unsigned int)((nTB * a + 127) / 255);
+                            nPixel = (a << 24) | (b << 16) | (g << 8) | r;
+                        }
+                    }
+                    vSrc[(size_t)y * nSrcW + x] = nPixel;
+                }
+            }
+            std::vector<unsigned int> vDst((size_t)nDstW * nDstH);
+            if (nDstW == nSrcW && nDstH == nSrcH)
+            {
+                vDst = vSrc;
+            }
+            else
+            {
+                float fInvScaleX = fStrikeW / (float)nSizeW;
+                float fInvScaleY = fStrikeH / (float)nSizeH;
+                float fMaxX = (float)(nSrcW - 1);
+                float fMaxY = (float)(nSrcH - 1);
+                for (int y = 0; y < nDstH; y++)
+                {
+                    float fy = ((float)y + 0.5f) * fInvScaleY - 0.5f;
+                    if (fy < 0.0f) fy = 0.0f;
+                    if (fy > fMaxY) fy = fMaxY;
+                    int y0 = (int)floorf(fy);
+                    int y1 = y0 + 1 < nSrcH ? y0 + 1 : nSrcH - 1;
+                    float wy = fy - (float)y0;
+                    for (int x = 0; x < nDstW; x++)
+                    {
+                        float fx = ((float)x + 0.5f) * fInvScaleX - 0.5f;
+                        if (fx < 0.0f) fx = 0.0f;
+                        if (fx > fMaxX) fx = fMaxX;
+                        int x0 = (int)floorf(fx);
+                        int x1 = x0 + 1 < nSrcW ? x0 + 1 : nSrcW - 1;
+                        float wx = fx - (float)x0;
+                        unsigned int p00 = vSrc[(size_t)y0 * nSrcW + x0];
+                        unsigned int p10 = vSrc[(size_t)y0 * nSrcW + x1];
+                        unsigned int p01 = vSrc[(size_t)y1 * nSrcW + x0];
+                        unsigned int p11 = vSrc[(size_t)y1 * nSrcW + x1];
+                        float w00 = (1.0f - wx) * (1.0f - wy);
+                        float w10 = wx * (1.0f - wy);
+                        float w01 = (1.0f - wx) * wy;
+                        float w11 = wx * wy;
+                        int nA = (int)(w00 * (p00 >> 24) + w10 * (p10 >> 24) + w01 * (p01 >> 24) + w11 * (p11 >> 24) + 0.5f);
+                        int nR = (int)(w00 * (p00 & 0xff) + w10 * (p10 & 0xff) + w01 * (p01 & 0xff) + w11 * (p11 & 0xff) + 0.5f);
+                        int nG = (int)(w00 * ((p00 >> 8) & 0xff) + w10 * ((p10 >> 8) & 0xff) + w01 * ((p01 >> 8) & 0xff) + w11 * ((p11 >> 8) & 0xff) + 0.5f);
+                        int nB = (int)(w00 * ((p00 >> 16) & 0xff) + w10 * ((p10 >> 16) & 0xff) + w01 * ((p01 >> 16) & 0xff) + w11 * ((p11 >> 16) & 0xff) + 0.5f);
+                        if (nA > 255) nA = 255;
+                        if (nR > 255) nR = 255;
+                        if (nG > 255) nG = 255;
+                        if (nB > 255) nB = 255;
+                        if (nR > nA) nR = nA;
+                        if (nG > nA) nG = nA;
+                        if (nB > nA) nB = nA;
+                        vDst[(size_t)y * nDstW + x] = ((unsigned int)nA << 24) | ((unsigned int)nB << 16) | ((unsigned int)nG << 8) | (unsigned int)nR;
+                    }
+                }
+            }
+            int nTextWidth = nDstW + nBorderSize * 2;
+            int nTextHeight = nDstH + nBorderSize * 2;
+            int nInBuffLen = bitmapData->m_nWidth * bitmapData->m_nHeight;
+            if (nTextWidth * nTextHeight > nInBuffLen)
+            {
+                LOGW("JCFreeTypeFontRender::getGlyphBitmapData the buffersize is insufficient.");
+                return false;
+            }
+            unsigned int* pBuff = (unsigned int*)bitmapData->m_pImageData;
+            memset(pBuff, 0, (size_t)nTextWidth * nTextHeight * 4);
+            if (nBorderSize > 0)
+            {
+                memset(pBorderBmp, 0, (size_t)nTextWidth * nTextHeight * sizeof(unsigned short));
+                for (int y = 0; y < nDstH; y++)
+                {
+                    for (int x = 0; x < nDstW; x++)
+                    {
+                        unsigned short bmpColor = (unsigned short)(vDst[(size_t)y * nDstW + x] >> 24);
+                        if (bmpColor == 0) continue;
+                        pBorderBmp[y * nTextWidth + x] += bmpColor;
+                        pBorderBmp[y * nTextWidth + x + nBorderSize] += bmpColor;
+                        pBorderBmp[y * nTextWidth + x + nBorderSize * 2] += bmpColor;
+                        pBorderBmp[(y + nBorderSize) * nTextWidth + x] += bmpColor;
+                        pBorderBmp[(y + nBorderSize) * nTextWidth + x + nBorderSize * 2] += bmpColor;
+                        pBorderBmp[(y + nBorderSize * 2) * nTextWidth + x] += bmpColor;
+                        pBorderBmp[(y + nBorderSize * 2) * nTextWidth + x + nBorderSize] += bmpColor;
+                        pBorderBmp[(y + nBorderSize * 2) * nTextWidth + x + nBorderSize * 2] += bmpColor;
+                    }
+                }
+                int nBB = nBorderColor & 0xff;
+                int nBG = (nBorderColor >> 8) & 0xff;
+                int nBR = (nBorderColor >> 16) & 0xff;
+                for (int y = 0; y < nTextHeight; y++)
+                {
+                    for (int x = 0; x < nTextWidth; x++)
+                    {
+                        unsigned int bmpColor = pBorderBmp[x + y * nTextWidth];
+                        if (bmpColor > 255) bmpColor = 255;
+                        if (bmpColor == 0) continue;
+                        unsigned int b = (unsigned int)(nBB * bmpColor / 255);
+                        unsigned int g = (unsigned int)(nBG * bmpColor / 255);
+                        unsigned int r = (unsigned int)(nBR * bmpColor / 255);
+                        pBuff[x + y * nTextWidth] = (bmpColor << 24) | (b << 16) | (g << 8) | r;
+                    }
+                }
+                for (int y = 0; y < nDstH; y++)
+                {
+                    for (int x = 0; x < nDstW; x++)
+                    {
+                        unsigned int src = vDst[(size_t)y * nDstW + x];
+                        unsigned int sa = src >> 24;
+                        if (sa == 0) continue;
+                        int nPos = (x + nBorderSize) + (y + nBorderSize) * nTextWidth;
+                        if (sa == 255)
+                        {
+                            pBuff[nPos] = src;
+                            continue;
+                        }
+                        unsigned int dst = pBuff[nPos];
+                        unsigned int da = dst >> 24;
+                        unsigned int inv = 255 - sa;
+                        unsigned int outA = sa + (da * inv) / 255;
+                        unsigned int outR = (src & 0xff) + ((dst & 0xff) * inv) / 255;
+                        unsigned int outG = ((src >> 8) & 0xff) + (((dst >> 8) & 0xff) * inv) / 255;
+                        unsigned int outB = ((src >> 16) & 0xff) + (((dst >> 16) & 0xff) * inv) / 255;
+                        if (outA > 255) outA = 255;
+                        if (outR > 255) outR = 255;
+                        if (outG > 255) outG = 255;
+                        if (outB > 255) outB = 255;
+                        pBuff[nPos] = (outA << 24) | (outB << 16) | (outG << 8) | outR;
+                    }
+                }
+            }
+            else
+            {
+                memcpy(pBuff, &vDst[0], (size_t)nDstW * nDstH * 4);
+            }
+            bitmapData->m_nWidth = nTextWidth;
+            bitmapData->m_nHeight = nTextHeight;
+            bitmapData->m_bPremultiplyAlpha = true;
+            if (pOutInfo)
+            {
+                pOutInfo->width = nTextWidth;
+                pOutInfo->height = nTextHeight;
+                pOutInfo->bitmapLeft = (float)pGlyph->bitmap_left * fScaleX - (float)nBorderSize;
+                pOutInfo->bitmapTop = (float)pGlyph->bitmap_top * fScaleY + (float)nBorderSize;
+            }
+            return true;
         }
     }
     JCFreeTypeFontRender::FTFaceRecord* JCFreeTypeFontRender::findFaceRecordById(int nFaceId)
@@ -821,15 +1205,18 @@ namespace laya
     {
         if (!pRecord || !pRecord->face) return;
         FT_Face pFTFace = pRecord->face;
-        if (pFTFace->units_per_EM == 0) return;
+        int nUpem = 0, nAscender = 0, nDescender = 0, nUnderlinePos = 0, nUnderlineThick = 0;
+        GetShapeFaceMetrics(pFTFace, nUpem, nAscender, nDescender, nUnderlinePos, nUnderlineThick);
+        if (nUpem <= 0) return;
         JCTextShapeFace kFace;
         kFace.userData = pFTFace;
         kFace.faceId = pRecord->nFaceId;
-        kFace.upem = (int)pFTFace->units_per_EM;
-        kFace.ascender = (int)pFTFace->ascender;
-        kFace.descender = (int)pFTFace->descender;
-        kFace.underlinePosition = (int)pFTFace->underline_position;
-        kFace.underlineThickness = (int)pFTFace->underline_thickness;
+        kFace.upem = nUpem;
+        kFace.ascender = nAscender;
+        kFace.descender = nDescender;
+        kFace.underlinePosition = nUnderlinePos;
+        kFace.underlineThickness = nUnderlineThick;
+        kFace.bColorFace = FT_HAS_COLOR(pFTFace) != 0;
         kFace.charToGlyph = &ShapeCharToGlyph;
         kFace.createHbFont = &ShapeCreateHbFont;
         kFace.destroyHbFont = &ShapeDestroyHbFont;
@@ -892,6 +1279,14 @@ namespace laya
             int nSizeH = (int)ceilf((float)pFontInfo->m_nFontSize * scaleY);
             if (nSizeW <= 0) nSizeW = 1;
             if (nSizeH <= 0) nSizeH = 1;
+            if (IsBitmapOnlyFace(pFTFace))
+            {
+                m_nFontSizeW = -1;
+                m_nFontSizeH = -1;
+                bRet = LoadBitmapOnlyGlyphBitmap(pFTFace, nGlyphIndex, bitmapData, nColor, pFontInfo->m_nBorderColor, GetClampedBorderSize(pFontInfo), nSizeW, nSizeH, m_pWordBmpBorder, pOutInfo);
+                m_kLoadGlyphLock.unlock();
+                return bRet;
+            }
             //这里直接修改face的size，所以让setFontSize的缓存失效
             m_nFontSizeW = -1;
             m_nFontSizeH = -1;
@@ -1093,50 +1488,61 @@ namespace laya
         memset(pBuff, 0, (size_t)nCanvasW * nCanvasH * 4);
         float fOriginX = -fMinX;
         float fOriginY = fAbove;
-        size_t nPlaceIdx = 0;
-        for (size_t i = 0; i < kResult.glyphs.size(); i++)
+        int nBorderSize = GetClampedBorderSize(pFontInfo);
+        int nPassCount = nBorderSize > 0 ? 2 : 1;
+        for (int nPass = 0; nPass < nPassCount; nPass++)
         {
-            const JCTextGlyph& glyph = kResult.glyphs[i];
-            if (!glyph.draw || glyph.glyphIndex == 0) continue;
-            JCGlyphBitmapInfo kInfo;
-            if (!getGlyphBitmapData(glyph.faceId, glyph.glyphIndex, &kGlyphBmp, nColor, pFontInfo, 1.0f, 1.0f, &kInfo))
-                continue;
-            if (kInfo.width <= 0 || kInfo.height <= 0) continue;
-            if (nPlaceIdx >= vPlacements.size()) break;
-            const GlyphPlacement& kPlace = vPlacements[nPlaceIdx++];
-            int nDstX = (int)floorf(fOriginX + kPlace.fX + 0.5f);
-            int nDstY = (int)floorf(fOriginY - kPlace.fTop + 0.5f);
-            unsigned int* pSrc = (unsigned int*)kGlyphBmp.m_pImageData;
-            for (int y = 0; y < kPlace.nHeight; y++)
+            int nInset = nPass == 0 ? 0 : nBorderSize;
+            size_t nPlaceIdx = 0;
+            for (size_t i = 0; i < kResult.glyphs.size(); i++)
             {
-                int nY = nDstY + y;
-                if (nY < 0 || nY >= nCanvasH) continue;
-                for (int x = 0; x < kPlace.nWidth; x++)
+                const JCTextGlyph& glyph = kResult.glyphs[i];
+                if (!glyph.draw || glyph.glyphIndex == 0) continue;
+                JCGlyphBitmapInfo kInfo;
+                if (!getGlyphBitmapData(glyph.faceId, glyph.glyphIndex, &kGlyphBmp, nColor, pFontInfo, 1.0f, 1.0f, &kInfo))
+                    continue;
+                if (kInfo.width <= 0 || kInfo.height <= 0) continue;
+                if (nPlaceIdx >= vPlacements.size()) break;
+                const GlyphPlacement& kPlace = vPlacements[nPlaceIdx++];
+                int nX0 = nInset;
+                int nY0 = nInset;
+                int nX1 = kPlace.nWidth - nInset;
+                int nY1 = kPlace.nHeight - nInset;
+                if (nX1 <= nX0 || nY1 <= nY0) continue;
+                int nDstX = (int)floorf(fOriginX + kPlace.fX + 0.5f);
+                int nDstY = (int)floorf(fOriginY - kPlace.fTop + 0.5f);
+                unsigned int* pSrc = (unsigned int*)kGlyphBmp.m_pImageData;
+                for (int y = nY0; y < nY1; y++)
                 {
-                    int nX = nDstX + x;
-                    if (nX < 0 || nX >= nCanvasW) continue;
-                    unsigned int src = pSrc[x + y * kPlace.nWidth];
-                    unsigned int sa = src >> 24;
-                    if (sa == 0) continue;
-                    unsigned int dst = pBuff[nX + nY * nCanvasW];
-                    unsigned int da = dst >> 24;
-                    if (da == 0)
+                    int nY = nDstY + y;
+                    if (nY < 0 || nY >= nCanvasH) continue;
+                    for (int x = nX0; x < nX1; x++)
                     {
-                        pBuff[nX + nY * nCanvasW] = src;
-                    }
-                    else
-                    {
-                        //src over，两者都是预乘alpha
-                        unsigned int inv = 255 - sa;
-                        unsigned int outA = sa + (da * inv) / 255;
-                        unsigned int outR = (src & 0xff) + ((dst & 0xff) * inv) / 255;
-                        unsigned int outG = ((src >> 8) & 0xff) + (((dst >> 8) & 0xff) * inv) / 255;
-                        unsigned int outB = ((src >> 16) & 0xff) + (((dst >> 16) & 0xff) * inv) / 255;
-                        if (outA > 255) outA = 255;
-                        if (outR > 255) outR = 255;
-                        if (outG > 255) outG = 255;
-                        if (outB > 255) outB = 255;
-                        pBuff[nX + nY * nCanvasW] = (outA << 24) | (outB << 16) | (outG << 8) | outR;
+                        int nX = nDstX + x;
+                        if (nX < 0 || nX >= nCanvasW) continue;
+                        unsigned int src = pSrc[x + y * kPlace.nWidth];
+                        unsigned int sa = src >> 24;
+                        if (sa == 0) continue;
+                        unsigned int dst = pBuff[nX + nY * nCanvasW];
+                        unsigned int da = dst >> 24;
+                        if (da == 0)
+                        {
+                            pBuff[nX + nY * nCanvasW] = src;
+                        }
+                        else
+                        {
+                            //src over，两者都是预乘alpha
+                            unsigned int inv = 255 - sa;
+                            unsigned int outA = sa + (da * inv) / 255;
+                            unsigned int outR = (src & 0xff) + ((dst & 0xff) * inv) / 255;
+                            unsigned int outG = ((src >> 8) & 0xff) + (((dst >> 8) & 0xff) * inv) / 255;
+                            unsigned int outB = ((src >> 16) & 0xff) + (((dst >> 16) & 0xff) * inv) / 255;
+                            if (outA > 255) outA = 255;
+                            if (outR > 255) outR = 255;
+                            if (outG > 255) outG = 255;
+                            if (outB > 255) outB = 255;
+                            pBuff[nX + nY * nCanvasW] = (outA << 24) | (outB << 16) | (outG << 8) | outR;
+                        }
                     }
                 }
             }

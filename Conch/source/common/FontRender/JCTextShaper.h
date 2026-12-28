@@ -53,12 +53,13 @@ namespace laya
 		int				descender;			// font units, negative
 		int				underlinePosition;	// font units
 		int				underlineThickness;	// font units
+		bool			bColorFace;
 		unsigned int	(*charToGlyph)(void* userData, unsigned int codepoint);
 		void*			(*createHbFont)(void* userData);	// returns hb_font_t* scaled to font units
 		void			(*destroyHbFont)(void* hbFont);
 		JCTextShapeFace()
 			: userData(0), faceId(0), upem(0), ascender(0), descender(0)
-			, underlinePosition(0), underlineThickness(0)
+			, underlinePosition(0), underlineThickness(0), bColorFace(false)
 			, charToGlyph(0), createHbFont(0), destroyHbFont(0)
 		{}
 	};

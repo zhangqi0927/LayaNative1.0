@@ -116,8 +116,8 @@ LOCAL_LDLIBS    := -llog -lGLESv2 -landroid \
         ../../../../../ThirdParty/v8_4.6.9/lib/android-$(LOCAL_IS64)/libv8_libbase.a \
         ../../../../../ThirdParty/websockets/lib/android-$(LOCAL_IS64)/libwebsockets.a \
         ../../../../../ThirdParty/jpeg/lib/android-$(LOCAL_IS64)/libjpeg.a \
-        ../../../../../ThirdParty/png/lib/android-$(LOCAL_IS64)/libpng.a \
         ../../../../../ThirdParty/freetype/lib/android-$(LOCAL_IS64)/libfreetype.a \
+        ../../../../../ThirdParty/png/lib/android-$(LOCAL_IS64)/libpng.a \
         ../../../../../ThirdParty/zip/lib/android-$(LOCAL_IS64)/libzip.a \
 		../../../../../ThirdParty/ogg/lib/android-$(LOCAL_IS64)/libvorbisfile.a \
 		../../../../../ThirdParty/ogg/lib/android-$(LOCAL_IS64)/libvorbis.a \

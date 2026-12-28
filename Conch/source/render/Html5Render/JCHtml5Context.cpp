@@ -1508,49 +1508,75 @@ namespace laya
         float fTopY = y - fRate * kShaped.fLineHeight;
         float fBaselineY = fTopY + kShaped.fAscent;
         float fOriginX = x + fOffsetX;
-        for (size_t i = 0; i < kShaped.vGlyphs.size(); i++)
+        //第二遍填充重绘内缩量，与 JCFreeTypeFontRender 的描边钳制值（TEXT_SIZE_ALLOWANCE/2）保持一致
+        int nBorder = 0;
+        if (pFont && pFont->m_nBorderSize > 0)
         {
-            const JCShapedGlyph& kGlyph = kShaped.vGlyphs[i];
-            JCWordRes* pWordRes = kGlyph.pWordRes;
-            if (pWordRes == NULL) continue;
-            if (pWordRes->enable() == ENALBE_TYPE_FAIL) continue;
-            if (pWordRes->isEmptyGlyph()) continue;
-            Rectangle* pRect = pWordRes->getRect();
-            JCTexture* pTexTure = pWordRes->getTexture();
-            if (pTexTure == NULL) continue;
-            float tx1 = pRect->x / pTexTure->m_nTextureWidth;
-            float ty1 = pRect->y / pTexTure->m_nTextureHeight;
-            float tx2 = pRect->getRight() / pTexTure->m_nTextureWidth;
-            float ty2 = pRect->getBottom() / pTexTure->m_nTextureHeight;
-            float fsx = pWordRes->m_fScaleX;
-            float fsy = pWordRes->m_fScaleY;
-            if (fabsf(fsx) < 1e-6f) fsx = 1.0f;
-            if (fabsf(fsy) < 1e-6f) fsy = 1.0f;
-            //m_fBmpLeftDev/m_fBmpTopDev为设备像素，除以缩放还原到当前逻辑坐标
-            float fQuadX = fOriginX + kGlyph.fPenX + kGlyph.fXOffset + pWordRes->m_fBmpLeftDev / fsx;
-            float fQuadY = fBaselineY - kGlyph.fYOffset - pWordRes->m_fBmpTopDev / fsy;
-            float fQuadW = pRect->width / fsx;
-            float fQuadH = pRect->height / fsy;
-            switch (m_pContextData->m_pCurrentContextData->nFilterType)
+            nBorder = pFont->m_nBorderSize > 4 ? 4 : pFont->m_nBorderSize;
+        }
+        ContextDataInfo* pCurrentData = m_pContextData->m_pCurrentContextData;
+        for (int nPass = 0; nPass < (nBorder > 0 ? 2 : 1); nPass++)
+        {
+            int nInset = nPass == 0 ? 0 : nBorder;
+            for (size_t i = 0; i < kShaped.vGlyphs.size(); i++)
             {
-            case FILTER_TYPE_NO:
-                xDrawTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pGeo, m_pMaterialManager->getMaterial());
-                break;
-            case FILTER_TYPE_COLOR:
-                xDrawFilterTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pContextData->m_pCurrentContextData->kFilter, m_pGeo, m_pMaterialManager->getMaterial());
-                break;
-            case FILTER_TYPE_MATRIX:
-                xDrawFilterMatrixTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pContextData->m_pCurrentContextData->kFilterMatrix, m_pGeo, m_pMaterialManager->getMaterial());
-                break;
-            default:
-                xDrawTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pGeo, m_pMaterialManager->getMaterial());
-                break;
+                const JCShapedGlyph& kGlyph = kShaped.vGlyphs[i];
+                JCWordRes* pWordRes = kGlyph.pWordRes;
+                if (pWordRes == NULL) continue;
+                if (pWordRes->enable() == ENALBE_TYPE_FAIL) continue;
+                if (pWordRes->isEmptyGlyph()) continue;
+                Rectangle* pRect = pWordRes->getRect();
+                JCTexture* pTexTure = pWordRes->getTexture();
+                if (pTexTure == NULL) continue;
+                if (nInset > 0 && (pRect->width <= nInset * 2 || pRect->height <= nInset * 2)) continue;
+                float tx1 = pRect->x / pTexTure->m_nTextureWidth;
+                float ty1 = pRect->y / pTexTure->m_nTextureHeight;
+                float tx2 = pRect->getRight() / pTexTure->m_nTextureWidth;
+                float ty2 = pRect->getBottom() / pTexTure->m_nTextureHeight;
+                float fsx = pWordRes->m_fScaleX;
+                float fsy = pWordRes->m_fScaleY;
+                if (fabsf(fsx) < 1e-6f) fsx = 1.0f;
+                if (fabsf(fsy) < 1e-6f) fsy = 1.0f;
+                //m_fBmpLeftDev/m_fBmpTopDev为设备像素，除以缩放还原到当前逻辑坐标
+                float fQuadX = fOriginX + kGlyph.fPenX + kGlyph.fXOffset + pWordRes->m_fBmpLeftDev / fsx;
+                float fQuadY = fBaselineY - kGlyph.fYOffset - pWordRes->m_fBmpTopDev / fsy;
+                float fQuadW = pRect->width / fsx;
+                float fQuadH = pRect->height / fsy;
+                if (nInset > 0)
+                {
+                    float fInsetX = (float)nInset / fsx;
+                    float fInsetY = (float)nInset / fsy;
+                    fQuadX += fInsetX;
+                    fQuadY += fInsetY;
+                    fQuadW -= fInsetX * 2.0f;
+                    fQuadH -= fInsetY * 2.0f;
+                    float fUInset = (float)nInset / (float)pTexTure->m_nTextureWidth;
+                    float fVInset = (float)nInset / (float)pTexTure->m_nTextureHeight;
+                    tx1 += fUInset;
+                    tx2 -= fUInset;
+                    ty1 += fVInset;
+                    ty2 -= fVInset;
+                }
+                switch (pCurrentData->nFilterType)
+                {
+                case FILTER_TYPE_NO:
+                    xDrawTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pGeo, m_pMaterialManager->getMaterial());
+                    break;
+                case FILTER_TYPE_COLOR:
+                    xDrawFilterTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, pCurrentData->kFilter, m_pGeo, m_pMaterialManager->getMaterial());
+                    break;
+                case FILTER_TYPE_MATRIX:
+                    xDrawFilterMatrixTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, pCurrentData->kFilterMatrix, m_pGeo, m_pMaterialManager->getMaterial());
+                    break;
+                default:
+                    xDrawTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pGeo, m_pMaterialManager->getMaterial());
+                    break;
+                }
             }
         }
         //下划线
         if (pFont && pFont->m_nDecorationLine == 1 && kShaped.fUnderlineThickness > 0.0f && kShaped.fWidth > 0.0f)
         {
-            ContextDataInfo* pCurrentData = m_pContextData->m_pCurrentContextData;
             int nLineColor = pFont->m_nDecorationColor;
             if ((nLineColor & 0xFF000000) == 0)
             {

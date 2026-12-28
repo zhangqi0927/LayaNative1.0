@@ -76,24 +76,57 @@ namespace laya
 				hb_script_t script = hb_unicode_script(pUnicode, (hb_codepoint_t)cp);
 				if (script == HB_SCRIPT_COMMON || script == HB_SCRIPT_INHERITED || script == HB_SCRIPT_UNKNOWN)
 				{
-					if (lastScript != HB_SCRIPT_INVALID) script = lastScript;
+					if (lastScript != HB_SCRIPT_INVALID)
+					{
+						script = lastScript;
+					}
+					else
+					{
+						script = HB_SCRIPT_COMMON;
+						lastScript = HB_SCRIPT_COMMON;
+					}
 				}
 				else
 				{
 					lastScript = script;
 				}
-				int nFace = -1;
-				for (size_t f = 0; f < vFaces.size(); f++)
+				bool bEmojiSequence = false;
+				if (i + 1 < nEnd)
 				{
-					if (vFaces[f].charToGlyph && vFaces[f].charToGlyph(vFaces[f].userData, cp) != 0)
+					unsigned int nNext = vAllCps[i + 1];
+					if (nNext == 0xFE0F || nNext == 0x20E3 || nNext == 0x200D ||
+						(nNext >= 0x1F3FB && nNext <= 0x1F3FF))
 					{
-						nFace = (int)f;
-						break;
+						bEmojiSequence = true;
+					}
+				}
+				int nFace = -1;
+				if (bEmojiSequence)
+				{
+					for (size_t f = 0; f < vFaces.size(); f++)
+					{
+						if (vFaces[f].bColorFace && vFaces[f].charToGlyph && vFaces[f].charToGlyph(vFaces[f].userData, cp) != 0)
+						{
+							nFace = (int)f;
+							break;
+						}
 					}
 				}
 				if (nFace < 0)
 				{
-					if (IsWhitespace(cp) || IsDefaultIgnorable(cp) || cp == 0x200C || cp == 0x200D)
+					for (size_t f = 0; f < vFaces.size(); f++)
+					{
+						if (vFaces[f].charToGlyph && vFaces[f].charToGlyph(vFaces[f].userData, cp) != 0)
+						{
+							nFace = (int)f;
+							break;
+						}
+					}
+				}
+				if (nFace < 0)
+				{
+					if (IsWhitespace(cp) || IsDefaultIgnorable(cp) || cp == 0x200C || cp == 0x200D || cp == 0x20E3 ||
+						(cp >= 0x1F3FB && cp <= 0x1F3FF))
 					{
 						// keep spaces / joiners in the current segment, HarfBuzz handles their metric
 						if (!vSegments.empty()) nFace = vSegments.back().nFace;
@@ -273,6 +306,15 @@ namespace laya
 				(cp >= 0x0300 && cp <= 0x036F) ||			// combining diacritical marks
 				(cp >= 0x0900 && cp <= 0x0DFF) ||			// Indic scripts
 				(cp >= 0x0E00 && cp <= 0x0FFF) ||			// Thai, Lao, Tibetan, Myanmar, ...
+				(cp >= 0x20D0 && cp <= 0x20FF) ||			// combining marks for symbols, keycap
+				(cp >= 0x2190 && cp <= 0x21AA) ||			// arrows (emoji)
+				(cp >= 0x2300 && cp <= 0x23FF) ||			// miscellaneous technical (emoji)
+				(cp >= 0x25A0 && cp <= 0x27BF) ||			// geometric shapes, miscellaneous symbols, dingbats (emoji)
+				cp == 0x2934 || cp == 0x2935 ||
+				(cp >= 0x2B00 && cp <= 0x2BFF) ||			// miscellaneous symbols and arrows (emoji)
+				cp == 0x3030 || cp == 0x303D || cp == 0x3297 || cp == 0x3299 ||
+				(cp >= 0xFE00 && cp <= 0xFE0F) ||			// variation selectors
+				(cp >= 0x1F000 && cp <= 0x1FAFF) ||			// emoji, flags, skin tones, ...
 				cp == 0x200C || cp == 0x200D || cp == 0x200E || cp == 0x200F || cp == 0x061C ||
 				(cp >= 0x202A && cp <= 0x202E) || (cp >= 0x2066 && cp <= 0x2069))
 			{

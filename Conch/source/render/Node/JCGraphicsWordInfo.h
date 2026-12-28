@@ -42,6 +42,16 @@ namespace laya
 
         void update(JCTextManager* pTextManager, float scaleX, float scaleY);
 
+        bool isShaped() const
+        {
+            return m_bShaped;
+        }
+
+        const JCShapedString& getShapedString() const
+        {
+            return m_kShaped;
+        }
+
     private:
 
         void setTextInfo(JCFontManager* pFontManager, JCTextManager* pTextManager, const char* sText, JCFontInfo* pFont, int nColor);
@@ -59,6 +69,8 @@ namespace laya
         bool                        m_bDirty;
         short                       m_lastScaledFontSizeX = 0;
         short                       m_lastScaledFontSizeY = 0;
+        bool                        m_bShaped;
+        JCShapedString              m_kShaped;
     };
 }
 

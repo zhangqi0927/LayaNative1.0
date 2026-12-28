@@ -241,6 +241,8 @@ namespace laya
 
         void xDrawWordRes(std::vector<JCWordRes*>& vWordres, int nCountWidth, int nFontSize, int x, int y, TEXT_BASE_LINE_TYPE nBaseLineType, TEXT_ALIGN_TYPE nTextAlignType);
 
+        void xDrawShapedString(const JCShapedString& kShaped, JCFontInfo* pFont, float x, float y, TEXT_BASE_LINE_TYPE nBaseLineType, TEXT_ALIGN_TYPE nTextAlignType);
+
         void flushToRenderTarget();
 
         void xFillTexture(JCDisplayRes* pDisplayRes, float x, float y, float w, float h, float tx1, float ty1, float tx2, float ty2, float nParam1, float nParam2, float nParam3, float nParam4, RectGeometry* pGeo, JCMaterial* pMaterial);

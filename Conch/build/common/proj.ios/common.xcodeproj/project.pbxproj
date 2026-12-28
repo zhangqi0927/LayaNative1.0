@@ -41,6 +41,9 @@
 		A2D117901D0B9BCF004C229D /* JCFileSystem.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2D1178E1D0B9BCF004C229D /* JCFileSystem.cpp */; };
 		A2D117951D0B9BDA004C229D /* JCFreeTypeRender.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2D117911D0B9BDA004C229D /* JCFreeTypeRender.cpp */; };
 		A2D117961D0B9BDA004C229D /* JCMeasureTextManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2D117931D0B9BDA004C229D /* JCMeasureTextManager.cpp */; };
+		DCA91306CF1D45258AA2F504 /* JCHarfBuzzAmalgam.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0F34D900810342E6B118457B /* JCHarfBuzzAmalgam.cpp */; };
+		E20FE3D0C78C4CF597A85D44 /* JCSheenBidiAmalgam.c in Sources */ = {isa = PBXBuildFile; fileRef = 82DC3F6944BD40B6A33D5A5D /* JCSheenBidiAmalgam.c */; };
+		F245BA1E85C84ED99161A5A1 /* JCTextShaper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B4A762573E1842C08DBAD4B7 /* JCTextShaper.cpp */; };
 		A2D1179F1D0B9BE7004C229D /* Matrix32.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2D117971D0B9BE7004C229D /* Matrix32.cpp */; };
 		A2D117A01D0B9BE7004C229D /* Point.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2D117991D0B9BE7004C229D /* Point.cpp */; };
 		A2D117A11D0B9BE7004C229D /* Rectangle.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2D1179B1D0B9BE7004C229D /* Rectangle.cpp */; };
@@ -179,6 +182,10 @@
 		A2D117921D0B9BDA004C229D /* JCFreeTypeRender.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JCFreeTypeRender.h; sourceTree = "<group>"; };
 		A2D117931D0B9BDA004C229D /* JCMeasureTextManager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = JCMeasureTextManager.cpp; sourceTree = "<group>"; };
 		A2D117941D0B9BDA004C229D /* JCMeasureTextManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JCMeasureTextManager.h; sourceTree = "<group>"; };
+		0F34D900810342E6B118457B /* JCHarfBuzzAmalgam.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = JCHarfBuzzAmalgam.cpp; sourceTree = "<group>"; };
+		82DC3F6944BD40B6A33D5A5D /* JCSheenBidiAmalgam.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = JCSheenBidiAmalgam.c; sourceTree = "<group>"; };
+		B4A762573E1842C08DBAD4B7 /* JCTextShaper.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = JCTextShaper.cpp; sourceTree = "<group>"; };
+		CF1AA328D6A54E85B516E668 /* JCTextShaper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JCTextShaper.h; sourceTree = "<group>"; };
 		A2D117971D0B9BE7004C229D /* Matrix32.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Matrix32.cpp; sourceTree = "<group>"; };
 		A2D117981D0B9BE7004C229D /* Matrix32.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Matrix32.h; sourceTree = "<group>"; };
 		A2D117991D0B9BE7004C229D /* Point.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Point.cpp; sourceTree = "<group>"; };
@@ -455,6 +462,10 @@
 				A2D117921D0B9BDA004C229D /* JCFreeTypeRender.h */,
 				A2D117931D0B9BDA004C229D /* JCMeasureTextManager.cpp */,
 				A2D117941D0B9BDA004C229D /* JCMeasureTextManager.h */,
+				0F34D900810342E6B118457B /* JCHarfBuzzAmalgam.cpp */,
+				82DC3F6944BD40B6A33D5A5D /* JCSheenBidiAmalgam.c */,
+				B4A762573E1842C08DBAD4B7 /* JCTextShaper.cpp */,
+				CF1AA328D6A54E85B516E668 /* JCTextShaper.h */,
 			);
 			name = FontRender;
 			path = ../../../source/common/FontRender;
@@ -757,6 +768,9 @@
 			files = (
 				A2D117F51D0B9D2C004C229D /* JCFileResManager.cpp in Sources */,
 				A2D117961D0B9BDA004C229D /* JCMeasureTextManager.cpp in Sources */,
+				DCA91306CF1D45258AA2F504 /* JCHarfBuzzAmalgam.cpp in Sources */,
+				E20FE3D0C78C4CF597A85D44 /* JCSheenBidiAmalgam.c in Sources */,
+				F245BA1E85C84ED99161A5A1 /* JCTextShaper.cpp in Sources */,
 				A2D117F61D0B9D2C004C229D /* JCResManager.cpp in Sources */,
 				A2BCED201E237653003ABF33 /* JCConchMesh2D.cpp in Sources */,
 				A2D117D11D0B9C46004C229D /* JCWordRes.cpp in Sources */,
@@ -944,6 +958,9 @@
 					"-I../../../../ThirdParty/openssl/include/ios",
 					"-I../../../../ThirdParty/zlib/include/ios",
 					"-I../../../../ThirdParty/tpg/include/ios",
+					"-I../../../../ThirdParty/sheenbidi/Headers",
+					"-I../../../../ThirdParty/sheenbidi/Source",
+					"-I../../../../ThirdParty/harfbuzz/src",
 				);
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -968,6 +985,9 @@
 					"-I../../../../ThirdParty/openssl/include/ios",
 					"-I../../../../ThirdParty/zlib/include/ios",
 					"-I../../../../ThirdParty/tpg/include/ios",
+					"-I../../../../ThirdParty/sheenbidi/Headers",
+					"-I../../../../ThirdParty/sheenbidi/Source",
+					"-I../../../../ThirdParty/harfbuzz/src",
 				);
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";

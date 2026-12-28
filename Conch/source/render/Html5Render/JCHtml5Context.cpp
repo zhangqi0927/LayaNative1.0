@@ -1330,6 +1330,27 @@ namespace laya
         std::string sText = p_sText;
         int nLen = sText.length();
         if (nLen < 1)return;
+        //复杂文本（阿拉伯语、希伯来语、组合字符等）走整形排版绘制
+        bool bMaybeComplex = false;
+        for (int i = 0; i < nLen; i++)
+        {
+            if ((sText[i] & 0x80) != 0)
+            {
+                bMaybeComplex = true;
+                break;
+            }
+        }
+        if (bMaybeComplex && m_pTextManager)
+        {
+            float sx = m_pContextData->m_pCurrentContextData->kMatrix.getScaleX();
+            float sy = m_pContextData->m_pCurrentContextData->kMatrix.getScaleY();
+            JCShapedString* pShaped = m_pTextManager->getShapedString(pFont, nColor, sText.c_str(), sx, sy);
+            if (pShaped)
+            {
+                xDrawShapedString(*pShaped, pFont, x, y, nBaseLineType, nTextAlignType);
+                return;
+            }
+        }
         std::vector<std::string> vText = paserUTF8(sText, nLen);
         m_vTempWordRes.reserve(128);
         int nWidthCount = 0;
@@ -1439,6 +1460,109 @@ namespace laya
             {
                 nLastPos += (int)floorf((nFontSize + 1.0f) / 4);
             }
+        }
+    }
+    void JCHtml5Context::xDrawShapedString(const JCShapedString& kShaped, JCFontInfo* pFont, float x, float y, TEXT_BASE_LINE_TYPE nBaseLineType, TEXT_ALIGN_TYPE nTextAlignType)
+    {
+        float fOffsetX = 0.0f;
+        switch (nTextAlignType)
+        {
+        case laya::TEXT_ALIGN_START:
+        case laya::TEXT_ALIGN_LEFT:
+            fOffsetX = 0.0f;
+            break;
+        case laya::TEXT_ALIGN_CENTER:
+            fOffsetX = -0.5f * kShaped.fWidth;
+            break;
+        case laya::TEXT_ALIGN_END:
+        case laya::TEXT_ALIGN_RIGHT:
+            fOffsetX = -kShaped.fWidth;
+            break;
+        default:
+            break;
+        }
+        float fRate = 0.0f;
+        switch (nBaseLineType)
+        {
+        case laya::TBL_TYPE_ALPHABETIC:
+            fRate = 0.85f;
+            break;
+        case laya::TBL_TYPE_TOP:
+            fRate = 0.0f;
+            break;
+        case laya::TBL_TYPE_HANGING:
+            fRate = 0.3f;
+            break;
+        case laya::TBL_TYPE_MIDDLE:
+            fRate = 0.5f;
+            break;
+        case laya::TBL_TYPE_IDEOGRAPHIC:
+            fRate = 0.9f;
+            break;
+        case laya::TBL_TYPE_BOTTOM:
+            fRate = 1.0f;
+            break;
+        default:
+            break;
+        }
+        float fTopY = y - fRate * kShaped.fLineHeight;
+        float fBaselineY = fTopY + kShaped.fAscent;
+        float fOriginX = x + fOffsetX;
+        for (size_t i = 0; i < kShaped.vGlyphs.size(); i++)
+        {
+            const JCShapedGlyph& kGlyph = kShaped.vGlyphs[i];
+            JCWordRes* pWordRes = kGlyph.pWordRes;
+            if (pWordRes == NULL) continue;
+            if (pWordRes->enable() == ENALBE_TYPE_FAIL) continue;
+            if (pWordRes->isEmptyGlyph()) continue;
+            Rectangle* pRect = pWordRes->getRect();
+            JCTexture* pTexTure = pWordRes->getTexture();
+            if (pTexTure == NULL) continue;
+            float tx1 = pRect->x / pTexTure->m_nTextureWidth;
+            float ty1 = pRect->y / pTexTure->m_nTextureHeight;
+            float tx2 = pRect->getRight() / pTexTure->m_nTextureWidth;
+            float ty2 = pRect->getBottom() / pTexTure->m_nTextureHeight;
+            float fsx = pWordRes->m_fScaleX;
+            float fsy = pWordRes->m_fScaleY;
+            if (fabsf(fsx) < 1e-6f) fsx = 1.0f;
+            if (fabsf(fsy) < 1e-6f) fsy = 1.0f;
+            //m_fBmpLeftDev/m_fBmpTopDev为设备像素，除以缩放还原到当前逻辑坐标
+            float fQuadX = fOriginX + kGlyph.fPenX + kGlyph.fXOffset + pWordRes->m_fBmpLeftDev / fsx;
+            float fQuadY = fBaselineY - kGlyph.fYOffset - pWordRes->m_fBmpTopDev / fsy;
+            float fQuadW = pRect->width / fsx;
+            float fQuadH = pRect->height / fsy;
+            switch (m_pContextData->m_pCurrentContextData->nFilterType)
+            {
+            case FILTER_TYPE_NO:
+                xDrawTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pGeo, m_pMaterialManager->getMaterial());
+                break;
+            case FILTER_TYPE_COLOR:
+                xDrawFilterTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pContextData->m_pCurrentContextData->kFilter, m_pGeo, m_pMaterialManager->getMaterial());
+                break;
+            case FILTER_TYPE_MATRIX:
+                xDrawFilterMatrixTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pContextData->m_pCurrentContextData->kFilterMatrix, m_pGeo, m_pMaterialManager->getMaterial());
+                break;
+            default:
+                xDrawTexturePixelPerfect(pWordRes, fQuadX, fQuadY, fQuadW, fQuadH, tx1, ty1, tx2, ty2, m_pGeo, m_pMaterialManager->getMaterial());
+                break;
+            }
+        }
+        //下划线
+        if (pFont && pFont->m_nDecorationLine == 1 && kShaped.fUnderlineThickness > 0.0f && kShaped.fWidth > 0.0f)
+        {
+            ContextDataInfo* pCurrentData = m_pContextData->m_pCurrentContextData;
+            int nLineColor = pFont->m_nDecorationColor;
+            if ((nLineColor & 0xFF000000) == 0)
+            {
+                nLineColor |= 0xFF000000;
+            }
+            unsigned short nOldFillType = pCurrentData->nFillType;
+            int nOldFillStyle = pCurrentData->nFillStyle;
+            pCurrentData->nFillType = FILL_TYPE_COLOR;
+            pCurrentData->nFillStyle = nLineColor;
+            fillRect(fOriginX, fBaselineY + kShaped.fUnderlineOffset, kShaped.fWidth, kShaped.fUnderlineThickness);
+            pCurrentData->nFillType = nOldFillType;
+            pCurrentData->nFillStyle = nOldFillStyle;
         }
     }
     void JCHtml5Context::flushToRenderTarget()

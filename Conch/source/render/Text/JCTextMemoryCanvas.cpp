@@ -226,6 +226,11 @@ namespace laya
 			if (nLen < 1) return false;
             m_pBitmapData.m_nWidth = m_nMaxTextSize;
             m_pBitmapData.m_nHeight = m_nMaxTextSize;
+			//复杂文本（阿拉伯语、希伯来语、组合字符等）整串整形后绘制到位图
+			if (m_pFontRender && m_pFontRender->drawTextToBitmapData(&m_pBitmapData, pTextInfo->text.c_str(), pTextInfo->color, pTextInfo->fontInfo))
+			{
+				return true;
+			}
 			std::vector<std::string> vText = paserUTF8(pTextInfo->text, nLen);
             if (vText.size() > 0)
             {

@@ -213,6 +213,15 @@
     <ClCompile Include="..\..\..\source\common\FontRender\JCMeasureTextManager.cpp">
       <Filter>FontRender</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\source\common\FontRender\JCTextShaper.cpp">
+      <Filter>FontRender</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\source\common\FontRender\JCHarfBuzzAmalgam.cpp">
+      <Filter>FontRender</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\source\common\FontRender\JCSheenBidiAmalgam.c">
+      <Filter>FontRender</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\source\common\util\JCIniFile.cpp">
       <Filter>util</Filter>
     </ClCompile>
@@ -390,6 +399,9 @@
       <Filter>resource</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\source\common\FontRender\JCFreeTypeRender.h">
+      <Filter>FontRender</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\source\common\FontRender\JCTextShaper.h">
       <Filter>FontRender</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\source\common\downloadMgr\JCCurlWrap.h">

@@ -1,0 +1,605 @@
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/obj/local/x86/objs/layaair/__/__/__/__/source/conch/Audio/JCAudioManager.o: \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/JCAudioManager.cpp \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/JCAudioManager.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/android/JCAudioMp3Media.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/stdio.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/cdefs.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/cdefs_elf.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/android/api-level.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/types.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/stdint.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/_types.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/machine/_types.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/posix_types.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/stddef.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/compiler.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/posix_types.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/posix_types_32.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/types.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/types.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/machine/kernel.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/sysmacros.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/string \
+ ../../../../include/common/resource/Audio/JCMp3Interface.h \
+ ../../../../include/common/resource/Audio/JCAudioInterface.h \
+ ../../../../include/common/resource/Audio/JCAudioWavPlayer.h \
+ ../../../../include/common/OpenAL/include/AL/al.h \
+ ../../../../include/common/OpenAL/include/AL/alc.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/thread \
+ ../../../../include/common/resource/Audio/../../util/JCCommonMethod.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/vector \
+ ../../../../include/common/resource/Audio/JCWaveInfo.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/unordered_map \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/map \
+ ../../../../include/common/resource/Audio/JCWaveInfo.h \
+ ../../../../include/common/buffer/JCBuffer.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/mutex \
+ ../../../../include/common/resource/Audio/JCWaveParser.h \
+ ../../../../include/common/util/Log.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/jni.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/android/log.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCConch.h \
+ ../../../../include/common/util/JCCommonMethod.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCConchRender.h \
+ ../../../../include/common/JCIGLRender.h \
+ ../../../../include/common/misc/JCWorkSemaphore.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/condition_variable \
+ ../../../../include/render/WebGLRender/JCWebGLRender.h \
+ ../../../../include/render/WebGLRender/WebGL.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/list \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/GLES2/gl2.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/GLES2/gl2platform.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/KHR/khrplatform.h \
+ ../../../../include/render/WebGLRender/JCIDGenerator.h \
+ ../../../../include/render/WebGLRender/JCProgramLocationTable.h \
+ ../../../../include/render/WebGLRender/../Image/JCImageManager.h \
+ ../../../../include/render/WebGLRender/../Image/../Image/JCImage.h \
+ ../../../../include/common/resource/DisplayRes/JCDisplayRes.h \
+ ../../../../include/common/resource/DisplayRes/../../imageLib/JCImageRW.h \
+ ../../../../include/common/resource/DisplayRes/../../imageLib/../3DRS/JCGL.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/GLES2/gl2ext.h \
+ ../../../../include/common/resource/DisplayRes/../../imageLib/../geom/Rectangle.h \
+ ../../../../include/common/resource/DisplayRes/../../geom/Rectangle.h \
+ ../../../../include/common/resource/JCFileResManager.h \
+ ../../../../include/common/resource/JCResource.h \
+ ../../../../include/common/resource/../util/ListNode.h \
+ ../../../../include/common/resource/../buffer/JCBuffer.h \
+ ../../../../include/common/resource/../util/JCLayaUrl.h \
+ ../../../../include/render/WebGLRender/../Text/JCTextMemoryCanvas.h \
+ ../../../../include/common/resource/text/JCFontInfo.h \
+ ../../../../include/common/FontRender/JCFreeTypeRender.h \
+ ../../../../../ThirdParty/freetype/include/android/ft2build.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/config/ftheader.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/freetype.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/config/ftconfig.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/config/ftconfig-x86.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/config/ftoption.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/config/ftstdlib.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/stdlib.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/alloca.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/strings.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/memory.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/setjmp.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/machine/setjmp.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/fttypes.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/ftsystem.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/ftimage.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/fterrors.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/ftmoderr.h \
+ ../../../../../ThirdParty/freetype/include/android/freetype/fterrdef.h \
+ ../../../../include/common/FontRender/../resource/JCResource.h \
+ ../../../../include/common/FontRender/../buffer/JCBuffer.h \
+ ../../../../include/common/FontRender/../resource/text/JCFontInfo.h \
+ ../../../../include/common/FontRender/../imageLib/JCImageRW.h \
+ ../../../../include/common/FontRender/../JCIOSFTInterface.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/math.h \
+ ../../../../include/common/FontRender/JCTextShaper.h \
+ ../../../../include/common/imageLib/JCImageRW.h \
+ ../../../../include/common/resource/text/JCFontManager.h \
+ ../../../../include/common/resource/text/JCFontInfo.h \
+ ../../../../include/common/JCICmdDispatch.h \
+ ../../../../include/common/buffer/JCBuffer.h \
+ ../../../../include/render/Performance/JCPerfHUD.h \
+ ../../../../include/render/Performance/../RenderUtil/JCVBOManager.h \
+ ../../../../include/render/Html5Render/JCHtml5Render.h \
+ ../../../../include/render/Html5Render/JCHtml5Context.h \
+ ../../../../include/render/Html5Render/../Image/JCImage.h \
+ ../../../../include/render/Html5Render/../SaveData/JCContextSaveData.h \
+ ../../../../include/common/geom/Rectangle.h \
+ ../../../../include/common/geom/Matrix32.h \
+ ../../../../include/common/3DRS/JCMaterial.h \
+ ../../../../include/common/3DRS/JCNamedData.h \
+ ../../../../include/common/3DRS/../util/Log.h \
+ ../../../../include/common/3DRS/../resource/DisplayRes/JCDisplayRes.h \
+ ../../../../include/common/3DRS/../resource/DisplayRes/JCTexture.h \
+ ../../../../include/common/3DRS/../resource/DisplayRes/../JCResource.h \
+ ../../../../include/common/3DRS/../resource/DisplayRes/../JCResManager.h \
+ ../../../../include/common/3DRS/../resource/DisplayRes/../JCResource.h \
+ ../../../../include/common/3DRS/../resource/DisplayRes/../../imageLib/JCImageRW.h \
+ ../../../../include/common/3DRS/../resource/DisplayRes/../DisplayRes/JCDisplayRes.h \
+ ../../../../include/common/util/JCColor.h \
+ ../../../../include/render/Html5Render/../Image/JCImageManager.h \
+ ../../../../include/render/Html5Render/../Manager/JCBufferManager.h \
+ ../../../../include/render/Html5Render/../Manager/JCShaderManager.h \
+ ../../../../include/common/3DRS/JCMaterialManager.h \
+ ../../../../include/common/3DRS/JCMaterial.h \
+ ../../../../include/common/geom/RectGeometry.h \
+ ../../../../include/common/3DRS/JC2DShaderManager.h \
+ ../../../../include/common/3DRS/JCGpuProgram.h \
+ ../../../../include/common/resource/JCResManager.h \
+ ../../../../include/common/resource/text/JCTextManager.h \
+ ../../../../include/common/resource/text/../DisplayRes/JCWordRes.h \
+ ../../../../include/common/resource/text/../DisplayRes/JCInAtlasRes.h \
+ ../../../../include/common/resource/text/../DisplayRes/JCDisplayRes.h \
+ ../../../../include/common/resource/text/../DisplayRes/../text/JCFontInfo.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/iostream \
+ ../../../../include/common/resource/text/../../util/JCCommonMethod.h \
+ ../../../../include/render/MonkVG/include/MonkVG/openvg.h \
+ ../../../../include/render/MonkVG/include/MonkVG/vgplatform.h \
+ ../../../../include/common/resource/DisplayRes/JCRenderTarget.h \
+ ../../../../include/common/resource/DisplayRes/JCTexture.h \
+ ../../../../include/render/Html5Render/../Text/JCTextMemoryCanvas.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCCmdDispatchManager.h \
+ ../../../../include/render/Image/JCImageManager.h \
+ ../../../../include/render/Manager/JCBufferManager.h \
+ ../../../../include/render/Manager/JCShaderManager.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCPublicCmdDispath.h \
+ ../../../../include/render/Text/JCTextMemoryCanvas.h \
+ ../../../../include/render/WebGLRender/WebGL.h \
+ ../../../../include/render/Html5Render/JCHtml5RenderManager.h \
+ ../../../../include/common/resource/Atlas/JCAtlasManager.h \
+ ../../../../include/common/resource/Atlas/JCAtlas.h \
+ ../../../../include/common/resource/Atlas/JCAtlasGrid.h \
+ ../../../../include/common/resource/Atlas/../../imageLib/JCImageRW.h \
+ ../../../../include/common/resource/Atlas/../DisplayRes/JCInAtlasRes.h \
+ ../../../../include/common/resource/Atlas/../DisplayRes/JCTexture.h \
+ ../../../../include/common/3DRS/JCGpuProgram.h \
+ ../../../../include/common/3DRS/JCNamedData.h \
+ ../../../../include/render/Node/JCNode2D.h \
+ ../../../../include/render/Node/../Html5Render/JCHtml5Context.h \
+ ../../../../include/render/Node/JCGraphics.h \
+ ../../../../include/common/geom/Point.h \
+ ../../../../include/render/Node/JCGraphicsWordInfo.h \
+ ../../../../include/render/Node/../SaveData/JCContextSaveData.h \
+ ../../../../include/render/Node/JCNodeStyle.h \
+ ../../../../include/render/Node/JCNode.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/JSInterface.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/jsobjbase.h \
+ ../../../../include/common/util/ListNode.h \
+ ../../../../include/common/util/JCMemorySurvey.h \
+ ../../../../../ThirdParty/v8_4.6.9/include/v8.h \
+ ../../../../../ThirdParty/v8_4.6.9/include/v8-version.h \
+ ../../../../../ThirdParty/v8_4.6.9/include/v8config.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSEnv.h \
+ ../../../../../ThirdParty/v8_4.6.9/include/libplatform/libplatform.h \
+ ../../../../../ThirdParty/v8_4.6.9/include/include/v8-platform.h \
+ ../../../../../ThirdParty/v8_4.6.9/include/v8-debug.h \
+ ../../../../../ThirdParty/v8_4.6.9/include/v8.h \
+ ../../../../include/common/misc/JCWorkerThread.h \
+ ../../../../include/common/misc/../event/JCEmitter.h \
+ ../../../../include/common/misc/../event/JCEventBase.h \
+ ../../../../include/common/misc/JCLayaThreadPool.h \
+ ../../../../include/common/misc/JCWorkSemaphore.h \
+ ../../../../include/common/misc/../util/JCCommonMethod.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/syscall.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/unistd.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/unistd_32.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/unistd.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/select.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/sysconf.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/capability.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/pathconf.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSArrayBuffer.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JsBinder.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSCProxyType.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSCProxyTLS.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/sstream \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/../jsobjbase.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSCProxyTrnasfer.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSArrayBuffer.h \
+ C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/cassert \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSCProxyTrnasfer.h \
+ D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCThreadCmdMgr.h \
+ ../../../../include/common/util/JCIThreadCmdMgr.h
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/JCAudioManager.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/android/JCAudioMp3Media.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/stdio.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/cdefs.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/cdefs_elf.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/android/api-level.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/types.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/stdint.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/_types.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/machine/_types.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/posix_types.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/stddef.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/compiler.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/posix_types.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/posix_types_32.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/types.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/types.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/machine/kernel.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/sysmacros.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/string:
+
+../../../../include/common/resource/Audio/JCMp3Interface.h:
+
+../../../../include/common/resource/Audio/JCAudioInterface.h:
+
+../../../../include/common/resource/Audio/JCAudioWavPlayer.h:
+
+../../../../include/common/OpenAL/include/AL/al.h:
+
+../../../../include/common/OpenAL/include/AL/alc.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/thread:
+
+../../../../include/common/resource/Audio/../../util/JCCommonMethod.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/vector:
+
+../../../../include/common/resource/Audio/JCWaveInfo.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/unordered_map:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/map:
+
+../../../../include/common/resource/Audio/JCWaveInfo.h:
+
+../../../../include/common/buffer/JCBuffer.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/mutex:
+
+../../../../include/common/resource/Audio/JCWaveParser.h:
+
+../../../../include/common/util/Log.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/jni.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/android/log.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCConch.h:
+
+../../../../include/common/util/JCCommonMethod.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCConchRender.h:
+
+../../../../include/common/JCIGLRender.h:
+
+../../../../include/common/misc/JCWorkSemaphore.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/condition_variable:
+
+../../../../include/render/WebGLRender/JCWebGLRender.h:
+
+../../../../include/render/WebGLRender/WebGL.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/list:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/GLES2/gl2.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/GLES2/gl2platform.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/KHR/khrplatform.h:
+
+../../../../include/render/WebGLRender/JCIDGenerator.h:
+
+../../../../include/render/WebGLRender/JCProgramLocationTable.h:
+
+../../../../include/render/WebGLRender/../Image/JCImageManager.h:
+
+../../../../include/render/WebGLRender/../Image/../Image/JCImage.h:
+
+../../../../include/common/resource/DisplayRes/JCDisplayRes.h:
+
+../../../../include/common/resource/DisplayRes/../../imageLib/JCImageRW.h:
+
+../../../../include/common/resource/DisplayRes/../../imageLib/../3DRS/JCGL.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/GLES2/gl2ext.h:
+
+../../../../include/common/resource/DisplayRes/../../imageLib/../geom/Rectangle.h:
+
+../../../../include/common/resource/DisplayRes/../../geom/Rectangle.h:
+
+../../../../include/common/resource/JCFileResManager.h:
+
+../../../../include/common/resource/JCResource.h:
+
+../../../../include/common/resource/../util/ListNode.h:
+
+../../../../include/common/resource/../buffer/JCBuffer.h:
+
+../../../../include/common/resource/../util/JCLayaUrl.h:
+
+../../../../include/render/WebGLRender/../Text/JCTextMemoryCanvas.h:
+
+../../../../include/common/resource/text/JCFontInfo.h:
+
+../../../../include/common/FontRender/JCFreeTypeRender.h:
+
+../../../../../ThirdParty/freetype/include/android/ft2build.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/config/ftheader.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/freetype.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/config/ftconfig.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/config/ftconfig-x86.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/config/ftoption.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/config/ftstdlib.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/stdlib.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/alloca.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/strings.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/memory.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/setjmp.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/machine/setjmp.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/fttypes.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/ftsystem.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/ftimage.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/fterrors.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/ftmoderr.h:
+
+../../../../../ThirdParty/freetype/include/android/freetype/fterrdef.h:
+
+../../../../include/common/FontRender/../resource/JCResource.h:
+
+../../../../include/common/FontRender/../buffer/JCBuffer.h:
+
+../../../../include/common/FontRender/../resource/text/JCFontInfo.h:
+
+../../../../include/common/FontRender/../imageLib/JCImageRW.h:
+
+../../../../include/common/FontRender/../JCIOSFTInterface.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/math.h:
+
+../../../../include/common/FontRender/JCTextShaper.h:
+
+../../../../include/common/imageLib/JCImageRW.h:
+
+../../../../include/common/resource/text/JCFontManager.h:
+
+../../../../include/common/resource/text/JCFontInfo.h:
+
+../../../../include/common/JCICmdDispatch.h:
+
+../../../../include/common/buffer/JCBuffer.h:
+
+../../../../include/render/Performance/JCPerfHUD.h:
+
+../../../../include/render/Performance/../RenderUtil/JCVBOManager.h:
+
+../../../../include/render/Html5Render/JCHtml5Render.h:
+
+../../../../include/render/Html5Render/JCHtml5Context.h:
+
+../../../../include/render/Html5Render/../Image/JCImage.h:
+
+../../../../include/render/Html5Render/../SaveData/JCContextSaveData.h:
+
+../../../../include/common/geom/Rectangle.h:
+
+../../../../include/common/geom/Matrix32.h:
+
+../../../../include/common/3DRS/JCMaterial.h:
+
+../../../../include/common/3DRS/JCNamedData.h:
+
+../../../../include/common/3DRS/../util/Log.h:
+
+../../../../include/common/3DRS/../resource/DisplayRes/JCDisplayRes.h:
+
+../../../../include/common/3DRS/../resource/DisplayRes/JCTexture.h:
+
+../../../../include/common/3DRS/../resource/DisplayRes/../JCResource.h:
+
+../../../../include/common/3DRS/../resource/DisplayRes/../JCResManager.h:
+
+../../../../include/common/3DRS/../resource/DisplayRes/../JCResource.h:
+
+../../../../include/common/3DRS/../resource/DisplayRes/../../imageLib/JCImageRW.h:
+
+../../../../include/common/3DRS/../resource/DisplayRes/../DisplayRes/JCDisplayRes.h:
+
+../../../../include/common/util/JCColor.h:
+
+../../../../include/render/Html5Render/../Image/JCImageManager.h:
+
+../../../../include/render/Html5Render/../Manager/JCBufferManager.h:
+
+../../../../include/render/Html5Render/../Manager/JCShaderManager.h:
+
+../../../../include/common/3DRS/JCMaterialManager.h:
+
+../../../../include/common/3DRS/JCMaterial.h:
+
+../../../../include/common/geom/RectGeometry.h:
+
+../../../../include/common/3DRS/JC2DShaderManager.h:
+
+../../../../include/common/3DRS/JCGpuProgram.h:
+
+../../../../include/common/resource/JCResManager.h:
+
+../../../../include/common/resource/text/JCTextManager.h:
+
+../../../../include/common/resource/text/../DisplayRes/JCWordRes.h:
+
+../../../../include/common/resource/text/../DisplayRes/JCInAtlasRes.h:
+
+../../../../include/common/resource/text/../DisplayRes/JCDisplayRes.h:
+
+../../../../include/common/resource/text/../DisplayRes/../text/JCFontInfo.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/iostream:
+
+../../../../include/common/resource/text/../../util/JCCommonMethod.h:
+
+../../../../include/render/MonkVG/include/MonkVG/openvg.h:
+
+../../../../include/render/MonkVG/include/MonkVG/vgplatform.h:
+
+../../../../include/common/resource/DisplayRes/JCRenderTarget.h:
+
+../../../../include/common/resource/DisplayRes/JCTexture.h:
+
+../../../../include/render/Html5Render/../Text/JCTextMemoryCanvas.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCCmdDispatchManager.h:
+
+../../../../include/render/Image/JCImageManager.h:
+
+../../../../include/render/Manager/JCBufferManager.h:
+
+../../../../include/render/Manager/JCShaderManager.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCPublicCmdDispath.h:
+
+../../../../include/render/Text/JCTextMemoryCanvas.h:
+
+../../../../include/render/WebGLRender/WebGL.h:
+
+../../../../include/render/Html5Render/JCHtml5RenderManager.h:
+
+../../../../include/common/resource/Atlas/JCAtlasManager.h:
+
+../../../../include/common/resource/Atlas/JCAtlas.h:
+
+../../../../include/common/resource/Atlas/JCAtlasGrid.h:
+
+../../../../include/common/resource/Atlas/../../imageLib/JCImageRW.h:
+
+../../../../include/common/resource/Atlas/../DisplayRes/JCInAtlasRes.h:
+
+../../../../include/common/resource/Atlas/../DisplayRes/JCTexture.h:
+
+../../../../include/common/3DRS/JCGpuProgram.h:
+
+../../../../include/common/3DRS/JCNamedData.h:
+
+../../../../include/render/Node/JCNode2D.h:
+
+../../../../include/render/Node/../Html5Render/JCHtml5Context.h:
+
+../../../../include/render/Node/JCGraphics.h:
+
+../../../../include/common/geom/Point.h:
+
+../../../../include/render/Node/JCGraphicsWordInfo.h:
+
+../../../../include/render/Node/../SaveData/JCContextSaveData.h:
+
+../../../../include/render/Node/JCNodeStyle.h:
+
+../../../../include/render/Node/JCNode.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/JSInterface.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/jsobjbase.h:
+
+../../../../include/common/util/ListNode.h:
+
+../../../../include/common/util/JCMemorySurvey.h:
+
+../../../../../ThirdParty/v8_4.6.9/include/v8.h:
+
+../../../../../ThirdParty/v8_4.6.9/include/v8-version.h:
+
+../../../../../ThirdParty/v8_4.6.9/include/v8config.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSEnv.h:
+
+../../../../../ThirdParty/v8_4.6.9/include/libplatform/libplatform.h:
+
+../../../../../ThirdParty/v8_4.6.9/include/include/v8-platform.h:
+
+../../../../../ThirdParty/v8_4.6.9/include/v8-debug.h:
+
+../../../../../ThirdParty/v8_4.6.9/include/v8.h:
+
+../../../../include/common/misc/JCWorkerThread.h:
+
+../../../../include/common/misc/../event/JCEmitter.h:
+
+../../../../include/common/misc/../event/JCEventBase.h:
+
+../../../../include/common/misc/JCLayaThreadPool.h:
+
+../../../../include/common/misc/JCWorkSemaphore.h:
+
+../../../../include/common/misc/../util/JCCommonMethod.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/syscall.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/unistd.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/asm/unistd_32.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/unistd.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/select.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/sys/sysconf.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/linux/capability.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/platforms/android-14/arch-x86/usr/include/pathconf.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSArrayBuffer.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JsBinder.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSCProxyType.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSCProxyTLS.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/sstream:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/../jsobjbase.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSCProxyTrnasfer.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSArrayBuffer.h:
+
+C:/Users/zhang/AppData/Local/Android/ndk-r10e/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include/cassert:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JSWrapper/JSInterface/V8/JSCProxyTrnasfer.h:
+
+D:/UGit/LayaNative1.0/Conch/build/conch/proj.android_studio/jni/../../../../source/conch/Audio/../JCThreadCmdMgr.h:
+
+../../../../include/common/util/JCIThreadCmdMgr.h:

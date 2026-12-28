@@ -19,6 +19,7 @@ namespace laya
         m_pFont = NULL;
         m_nColor = 0;
         m_nTextCountWidth = 0;
+        m_bShaped = false;
         setTextInfo(pFontManager, pTextManager, sText, sFont, nColor);
     }
     JCGraphicsWordInfo::~JCGraphicsWordInfo()
@@ -41,12 +42,38 @@ namespace laya
     void JCGraphicsWordInfo::update(JCTextManager* pTextManager, float scaleX, float scaleY)
     {
         m_vWordRes.clear();
+        m_bShaped = false;
+        m_kShaped = JCShapedString();
+        m_nTextCountWidth = 0;
 
         int nLen = m_sText.length();
         if (nLen < 1)return;
+        //复杂文本（阿拉伯语、希伯来语、组合字符等）走整形排版
+        if (pTextManager && pTextManager->m_pFreeTypeRender && m_pFont)
+        {
+            bool bMaybeComplex = false;
+            for (int i = 0; i < nLen; i++)
+            {
+                if ((m_sText[i] & 0x80) != 0)
+                {
+                    bMaybeComplex = true;
+                    break;
+                }
+            }
+            if (bMaybeComplex)
+            {
+                JCShapedString* pShaped = pTextManager->getShapedString(m_pFont, m_nColor, m_sText.c_str(), scaleX, scaleY);
+                if (pShaped)
+                {
+                    m_kShaped = *pShaped;
+                    m_bShaped = true;
+                    m_nTextCountWidth = (int)roundf(m_kShaped.fWidth);
+                    return;
+                }
+            }
+        }
         std::vector<std::string> vText = paserUTF8(m_sText, nLen);
         int nLastPos = 0;
-        m_nTextCountWidth = 0;
         //这段代码效率不高，但是也没有好的办法，总比measureText 效率高。
         for (int i = 0, n = vText.size(); i < n; i++)
         {

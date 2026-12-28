@@ -45,6 +45,9 @@ LOCAL_SRC_FILES := \
         ../../../../source/common/fileSystem/JCFileSystem.cpp \
         ../../../../source/common/FontRender/JCFreeTypeRender.cpp \
         ../../../../source/common/FontRender/JCMeasureTextManager.cpp \
+        ../../../../source/common/FontRender/JCTextShaper.cpp \
+        ../../../../source/common/FontRender/JCHarfBuzzAmalgam.cpp \
+        ../../../../source/common/FontRender/JCSheenBidiAmalgam.c \
 		../../../../source/common/geom/JCMatrix44.cpp \
         ../../../../source/common/geom/Matrix32.cpp \
         ../../../../source/common/geom/Point.cpp \
@@ -123,6 +126,9 @@ LOCAL_C_INCLUDES := ../../../../../ThirdParty/curl/include/android \
         ../../../../source/common/OpenAL/include \
         ../../../../source/common/OpenAL/OpenAL32/Include \
         ../../../../source/common/glm \
+        ../../../../../ThirdParty/harfbuzz/src \
+        ../../../../../ThirdParty/sheenbidi/Headers \
+        ../../../../../ThirdParty/sheenbidi/Source \
 
 #LOCAL_IS64:=32
 #LOCAL_LDLIBS    := -llog -lz -landroid			\

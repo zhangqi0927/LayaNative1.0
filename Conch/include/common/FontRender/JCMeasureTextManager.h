@@ -71,7 +71,8 @@ namespace laya
     public:
 
         JCFreeTypeFontRender*   m_pFreeTypeRender;
-        VectorMapWord           m_vWordInfo;
+        VectorMapWord           m_vWordInfo;            ///<普通文本缓存
+        VectorMapWord           m_vComplexWordInfo;     ///<复杂文本缓存
 
     };
 }

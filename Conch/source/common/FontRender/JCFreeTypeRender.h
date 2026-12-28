@@ -22,6 +22,7 @@
 #include "../imageLib/JCImageRW.h"
 #include "../JCIOSFTInterface.h"
 #include <math.h>
+#include "JCTextShaper.h"
 
 namespace laya
 {
@@ -35,8 +36,9 @@ namespace laya
         {
             FT_Face face;
             char* buffer;
-            FTFaceRecord(FT_Face face = nullptr, char* buffer = nullptr)
-                :face(face), buffer(buffer)
+            int nFaceId;
+            FTFaceRecord(FT_Face face = nullptr, char* buffer = nullptr, int nFaceId = 0)
+                :face(face), buffer(buffer), nFaceId(nFaceId)
             {}
             ~FTFaceRecord()
             {
@@ -53,6 +55,17 @@ namespace laya
             }
         };
         typedef std::unordered_map<std::string, FTFaceRecord*> MapFTFace;
+
+        struct JCGlyphBitmapInfo
+        {
+            int width;
+            int height;
+            float bitmapLeft;
+            float bitmapTop;
+            JCGlyphBitmapInfo()
+                :width(0), height(0), bitmapLeft(0), bitmapTop(0)
+            {}
+        };
 
 	public:
         
@@ -129,6 +142,22 @@ namespace laya
         */
         bool getTextBitmapData(char* str, BitmapData* bitmapData, int nColor, JCFontInfo* p_pFontInfo, float scaleX, float scaleY);
 
+        /** @brief 复杂文本排版（bidi + OpenType shaping），不需要复杂排版时返回false
+        */
+        bool shapeText(const char* sText, JCFontInfo* pFontInfo, JCTextShapeResult& kResult);
+
+        /** @brief 通过排版测量复杂文本，不需要复杂排版时返回false
+        */
+        bool measureShapedText(const char* sText, JCFontInfo* pFontInfo, int& nWidth, int& nHeight);
+
+        /** @brief 按glyph index绘制单个字形，nFaceId标识字体
+        */
+        bool getGlyphBitmapData(int nFaceId, unsigned int nGlyphIndex, BitmapData* bitmapData, int nColor, JCFontInfo* pFontInfo, float scaleX, float scaleY, JCGlyphBitmapInfo* pOutInfo);
+
+        /** @brief 将整段复杂文本绘制到bitmapData，不需要复杂排版时返回false
+        */
+        bool drawTextToBitmapData(BitmapData* bitmapData, const char* sText, int nColor, JCFontInfo* pFontInfo);
+
 
         /** @brief 清空用户自己传入的文字
         *  @return
@@ -136,6 +165,12 @@ namespace laya
         void clearCustomFont();
 
     private:
+
+        FTFaceRecord* findFaceRecordById(int nFaceId);
+
+        void addShapeFace(FTFaceRecord* pRecord, std::vector<JCTextShapeFace>& vFaces);
+
+        void collectShapeFaces(std::vector<JCTextShapeFace>& vFaces);
 
         /** @brief 设置字体
         *  @param[in] 字体的名字
@@ -238,6 +273,8 @@ namespace laya
 
     private:
         FT_Face                                     m_pCurrentFT;                   ///<当前的字体库
+        FTFaceRecord*                               m_pCurrentRecord;               ///<当前字体库对应的record
+        int                                         m_nNextFaceId;                  ///<字体face编号
         MapFTFace                                   m_vCustomMadeFT;                ///<用户定制的字体
         JCIOSFTInterface*                           m_pIOSFTInterface;              ///<为了IOS使用的
 	};

@@ -184,13 +184,28 @@ namespace laya
     void JCGraphics::fillText(float x, float y, int nTextAlign)
     {
         JCGraphicsWordInfo* pWordInfo = m_vWordInfos[m_nWordPos];
+        std::vector<JCWordRes*>& vWordRes = pWordInfo->getWordRes(m_pRenderContext, m_pFontManager, m_pTextManager);
         switch (m_nBaseLineType)
         {
         case laya::TBL_TYPE_MIDDLE:
-            m_pRenderContext->xDrawWordRes(pWordInfo->getWordRes(m_pRenderContext, m_pFontManager, m_pTextManager), pWordInfo->m_nTextCountWidth, pWordInfo->m_pFont->m_nFontSize, m_nX + x, m_nY + y + pWordInfo->m_pFont->m_nFontSize/2, TBL_TYPE_MIDDLE, (TEXT_ALIGN_TYPE)nTextAlign);
+            if (pWordInfo->isShaped())
+            {
+                m_pRenderContext->xDrawShapedString(pWordInfo->getShapedString(), pWordInfo->m_pFont, m_nX + x, m_nY + y + pWordInfo->m_pFont->m_nFontSize/2, TBL_TYPE_MIDDLE, (TEXT_ALIGN_TYPE)nTextAlign);
+            }
+            else
+            {
+                m_pRenderContext->xDrawWordRes(vWordRes, pWordInfo->m_nTextCountWidth, pWordInfo->m_pFont->m_nFontSize, m_nX + x, m_nY + y + pWordInfo->m_pFont->m_nFontSize/2, TBL_TYPE_MIDDLE, (TEXT_ALIGN_TYPE)nTextAlign);
+            }
             break;
         default:
-            m_pRenderContext->xDrawWordRes(pWordInfo->getWordRes(m_pRenderContext, m_pFontManager, m_pTextManager), pWordInfo->m_nTextCountWidth, pWordInfo->m_pFont->m_nFontSize, m_nX + x, m_nY + y, TBL_TYPE_TOP, (TEXT_ALIGN_TYPE)nTextAlign);
+            if (pWordInfo->isShaped())
+            {
+                m_pRenderContext->xDrawShapedString(pWordInfo->getShapedString(), pWordInfo->m_pFont, m_nX + x, m_nY + y, TBL_TYPE_TOP, (TEXT_ALIGN_TYPE)nTextAlign);
+            }
+            else
+            {
+                m_pRenderContext->xDrawWordRes(vWordRes, pWordInfo->m_nTextCountWidth, pWordInfo->m_pFont->m_nFontSize, m_nX + x, m_nY + y, TBL_TYPE_TOP, (TEXT_ALIGN_TYPE)nTextAlign);
+            }
             break;
         }
         m_nWordPos++;
@@ -198,13 +213,28 @@ namespace laya
     void JCGraphics::fillBorderText(float x, float y, float nLineWidth, int nTextAlign)
     {
         JCGraphicsWordInfo* pWordInfo = m_vWordInfos[m_nWordPos];
+        std::vector<JCWordRes*>& vWordRes = pWordInfo->getWordRes(m_pRenderContext, m_pFontManager, m_pTextManager);
         switch (m_nBaseLineType)
         {
         case laya::TBL_TYPE_MIDDLE:
-            m_pRenderContext->xDrawWordRes(pWordInfo->getWordRes(m_pRenderContext, m_pFontManager, m_pTextManager), pWordInfo->m_nTextCountWidth, pWordInfo->m_pFont->m_nFontSize, m_nX + x, m_nY + y + pWordInfo->m_pFont->m_nFontSize/2, TBL_TYPE_MIDDLE, (TEXT_ALIGN_TYPE)nTextAlign);
+            if (pWordInfo->isShaped())
+            {
+                m_pRenderContext->xDrawShapedString(pWordInfo->getShapedString(), pWordInfo->m_pFont, m_nX + x, m_nY + y + pWordInfo->m_pFont->m_nFontSize/2, TBL_TYPE_MIDDLE, (TEXT_ALIGN_TYPE)nTextAlign);
+            }
+            else
+            {
+                m_pRenderContext->xDrawWordRes(vWordRes, pWordInfo->m_nTextCountWidth, pWordInfo->m_pFont->m_nFontSize, m_nX + x, m_nY + y + pWordInfo->m_pFont->m_nFontSize/2, TBL_TYPE_MIDDLE, (TEXT_ALIGN_TYPE)nTextAlign);
+            }
             break;
         default:
-            m_pRenderContext->xDrawWordRes(pWordInfo->getWordRes(m_pRenderContext, m_pFontManager, m_pTextManager), pWordInfo->m_nTextCountWidth, pWordInfo->m_pFont->m_nFontSize, m_nX + x, m_nY + y, TBL_TYPE_TOP, (TEXT_ALIGN_TYPE)nTextAlign);
+            if (pWordInfo->isShaped())
+            {
+                m_pRenderContext->xDrawShapedString(pWordInfo->getShapedString(), pWordInfo->m_pFont, m_nX + x, m_nY + y, TBL_TYPE_TOP, (TEXT_ALIGN_TYPE)nTextAlign);
+            }
+            else
+            {
+                m_pRenderContext->xDrawWordRes(vWordRes, pWordInfo->m_nTextCountWidth, pWordInfo->m_pFont->m_nFontSize, m_nX + x, m_nY + y, TBL_TYPE_TOP, (TEXT_ALIGN_TYPE)nTextAlign);
+            }
             break;
         }
         m_nWordPos++;
